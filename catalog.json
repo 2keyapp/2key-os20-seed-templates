@@ -1,12 +1,22 @@
 {
 	"$schema": "./schemas/catalog.schema.json",
 	"schemaVersion": 1,
-	"surfaces": ["vscode"],
-	"platforms": ["windows", "macos", "linux"],
+	"surfaces": [
+		"vscode"
+	],
+	"platforms": [
+		"windows",
+		"macos",
+		"linux"
+	],
 	"hosts": {
 		"vscode": {
-			"surfaces": ["vscode"],
-			"licensedPlatforms": ["desktop"]
+			"surfaces": [
+				"vscode"
+			],
+			"licensedPlatforms": [
+				"desktop"
+			]
 		}
 	},
 	"products": {
@@ -20,8 +30,11 @@
 					"displayName": "OS20 Workbench",
 					"resources": {},
 					"settings": {
-						"surfaces": ["vscode"],
-						"maxDevices": 3
+						"surfaces": [
+							"vscode"
+						],
+						"maxDevices": 3,
+						"package": "personal"
 					}
 				}
 			},
@@ -29,10 +42,18 @@
 				"workbench": {
 					"displayName": "OS20 Workbench",
 					"description": "One user of the OS20 Workbench in VS Code, on up to 3 devices.",
-					"offerings": { "workbench": 1 },
+					"offerings": {
+						"workbench": 1
+					},
 					"pricings": {
-						"monthly": { "currency": "USD", "basePrice": 25 },
-						"annual": { "currency": "USD", "basePrice": 250 }
+						"monthly": {
+							"currency": "USD",
+							"basePrice": 25
+						},
+						"annual": {
+							"currency": "USD",
+							"basePrice": 250
+						}
 					}
 				}
 			}
