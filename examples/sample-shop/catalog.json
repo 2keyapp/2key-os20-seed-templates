@@ -1,66 +1,91 @@
 {
 	"$schema": "../../schemas/catalog.schema.json",
 	"schemaVersion": 1,
-	"surfaces": ["secmail", "office"],
-	"platforms": ["linux"],
+	"surfaces": [
+		"secmail",
+		"office"
+	],
+	"platforms": [
+		"linux"
+	],
 	"hosts": {
 		"secmailDesktop": {
-			"surfaces": ["secmail"],
-			"excludePlatforms": ["linux"]
+			"surfaces": [
+				"secmail"
+			],
+			"excludePlatforms": [
+				"linux"
+			]
 		},
 		"secmailLinux": {
-			"surfaces": ["secmail"]
+			"surfaces": [
+				"secmail"
+			]
 		},
 		"office": {
-			"surfaces": ["office"],
-			"excludePlatforms": ["linux"]
+			"surfaces": [
+				"office"
+			],
+			"excludePlatforms": [
+				"linux"
+			]
 		}
 	},
 	"products": {
-		"SecMail": {
+		"secmail": {
+			"displayName": "SecMail",
 			"description": "Scomm Email and Office add-ons",
 			"isActive": true,
-			"meters": {
-				"scomm.ai.tokens": {
-					"displayName": "Scomm AI tokens",
-					"unit": "token",
-					"aggregation": "sum"
-				}
-			},
+			"resources": {},
 			"offerings": {
 				"pgp": {
 					"displayName": "Outlook OpenPGP ECC",
-					"resources": {
-						"addonCode": "pgp",
-						"surfaces": ["office"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"office"
+						]
 					}
 				},
 				"pqc": {
 					"displayName": "Outlook OpenPGP ECC+PQC",
-					"resources": {
-						"addonCode": "pqc",
-						"surfaces": ["secmail", "office"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"secmail",
+							"office"
+						]
 					}
 				},
 				"linux": {
 					"displayName": "Linux Version",
-					"resources": {
-						"addonCode": "linux",
-						"surfaces": ["secmail"],
-						"platforms": ["linux"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"secmail"
+						],
+						"platforms": [
+							"linux"
+						]
 					}
 				},
 				"ai_assistant": {
 					"displayName": "Local-AI",
-					"resources": {
-						"addonCode": "ai_assistant",
-						"surfaces": ["secmail", "office"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"secmail",
+							"office"
+						]
 					}
 				}
 			},
 			"plans": {
-				"Outlook OpenPGP ECC": {
-					"offeringCodes": ["pgp"],
+				"outlook_openpgp_ecc": {
+					"displayName": "Outlook OpenPGP ECC",
+					"offerings": {
+						"pgp": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -68,8 +93,11 @@
 						}
 					}
 				},
-				"Outlook OpenPGP ECC+PQC": {
-					"offeringCodes": ["pqc"],
+				"outlook_openpgp_ecc_pqc": {
+					"displayName": "Outlook OpenPGP ECC+PQC",
+					"offerings": {
+						"pqc": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -77,8 +105,11 @@
 						}
 					}
 				},
-				"Linux Version": {
-					"offeringCodes": ["linux"],
+				"linux_version": {
+					"displayName": "Linux Version",
+					"offerings": {
+						"linux": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -86,8 +117,11 @@
 						}
 					}
 				},
-				"Local-AI": {
-					"offeringCodes": ["ai_assistant"],
+				"local_ai": {
+					"displayName": "Local-AI",
+					"offerings": {
+						"ai_assistant": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",

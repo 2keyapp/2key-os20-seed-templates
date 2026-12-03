@@ -1,0 +1,277 @@
+[
+ {
+  "action": "read",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "discover",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "relation.read",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "property.read",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "create",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "modify",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "modify.create",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "modify.update",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "modify.delete",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "propose",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "execute",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "import",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "export",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "derive",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "override",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "review",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "approve",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "reject",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "attest",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "sign",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "publish",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "unpublish",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "deprecate",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "archive",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "disclosure.promote",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "disclosure.demote",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "lifecycle.submit_review",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "lifecycle.approve",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "lifecycle.release",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "lifecycle.publish",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "lifecycle.deprecate",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "lifecycle.archive",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "relation.link",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "relation.unlink",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "relation.approve",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "namespace.read",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "namespace.create",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "namespace.manage",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "namespace.delegate",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "namespace.transfer",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "organization.manage",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "organization.policy.manage",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "organization.ca.manage",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "package.read",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "package.release",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "package.publish",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "package.sign",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "delegation.grant",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "delegation.revoke",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "administer",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "admin.invite",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "cert.issue",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "entity.read",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "machine.bind",
+  "scope": {},
+  "delegable": true
+ },
+ {
+  "action": "seat.bind",
+  "scope": {},
+  "delegable": true
+ }
+]

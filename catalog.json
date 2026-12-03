@@ -1,8 +1,62 @@
 {
 	"$schema": "./schemas/catalog.schema.json",
 	"schemaVersion": 1,
-	"surfaces": [],
-	"platforms": [],
-	"hosts": {},
-	"products": {}
+	"surfaces": [
+		"vscode"
+	],
+	"platforms": [
+		"windows",
+		"macos",
+		"linux"
+	],
+	"hosts": {
+		"vscode": {
+			"surfaces": [
+				"vscode"
+			],
+			"licensedPlatforms": [
+				"desktop"
+			]
+		}
+	},
+	"products": {
+		"os20": {
+			"displayName": "OS20",
+			"description": "OS20 Engineering Workbench for VS Code",
+			"isActive": true,
+			"resources": {},
+			"offerings": {
+				"workbench": {
+					"displayName": "OS20 Workbench",
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"vscode"
+						],
+						"maxDevices": 3,
+						"package": "personal"
+					}
+				}
+			},
+			"plans": {
+				"workbench": {
+					"displayName": "OS20 Workbench",
+					"description": "One user of the OS20 Workbench in VS Code, on up to 3 devices.",
+					"offerings": {
+						"workbench": 1
+					},
+					"pricings": {
+						"monthly": {
+							"currency": "USD",
+							"basePrice": 25
+						},
+						"annual": {
+							"currency": "USD",
+							"basePrice": 250
+						}
+					}
+				}
+			}
+		}
+	}
 }

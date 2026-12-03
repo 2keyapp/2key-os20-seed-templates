@@ -3,7 +3,7 @@
  * Same rules as billing `deriveHostCatalog`. Apps consume this file; billing-seed apply does not write it.
  *
  * @param {Record<string, unknown>} catalog
- * @returns {{ productNames: string[], hosts: Record<string, { offeringCodes: string[], addonCodes: string[] }> }}
+ * @returns {{ productCodes: string[], hosts: Record<string, { offeringCodes: string[], licensedPlatforms?: string[] }> }}
  */
 export function deriveHostCatalog(catalog) {
 	const products =
@@ -14,13 +14,17 @@ export function deriveHostCatalog(catalog) {
 		catalog.hosts != null && typeof catalog.hosts === "object"
 			? catalog.hosts
 			: {};
+	/** @type {Record<string, { offeringCodes: string[], licensedPlatforms?: string[] }>} */
 	const hosts = {};
 
-	for (const key of Object.keys(rules)) {
-		hosts[key] = { offeringCodes: [], addonCodes: [] };
+	for (const [key, rule] of Object.entries(rules)) {
+		hosts[key] = { offeringCodes: [] };
+		if (rule != null && Array.isArray(rule.licensedPlatforms)) {
+			hosts[key].licensedPlatforms = [...rule.licensedPlatforms];
+		}
 	}
 
-	const productNames = Object.keys(products);
+	const productCodes = Object.keys(products);
 
 	for (const product of Object.values(products)) {
 		const offerings =
@@ -35,8 +39,6 @@ export function deriveHostCatalog(catalog) {
 			if (offering == null || typeof offering !== "object") {
 				continue;
 			}
-			const addon = addonCodeFor(offeringCode, offering);
-
 			for (const [hostKey, rule] of Object.entries(rules)) {
 				if (!offeringMatchesHost(offering, rule)) {
 					continue;
@@ -46,29 +48,11 @@ export function deriveHostCatalog(catalog) {
 					continue;
 				}
 				pushUnique(bucket.offeringCodes, offeringCode);
-				pushUnique(bucket.addonCodes, addon);
 			}
 		}
 	}
 
-	return { productNames, hosts };
-}
-
-/**
- * @param {string} offeringCode
- * @param {Record<string, unknown>} offering
- * @returns {string}
- */
-function addonCodeFor(offeringCode, offering) {
-	const resources =
-		offering.resources != null && typeof offering.resources === "object"
-			? offering.resources
-			: {};
-	const raw = resources.addonCode;
-	if (typeof raw === "string" && raw.trim() !== "") {
-		return raw.trim();
-	}
-	return offeringCode;
+	return { productCodes, hosts };
 }
 
 /**
@@ -107,12 +91,12 @@ function offeringMatchesHost(offering, rule) {
 	if (rule == null || typeof rule !== "object") {
 		return false;
 	}
-	const resources =
-		offering.resources != null && typeof offering.resources === "object"
-			? offering.resources
+	const settings =
+		offering.settings != null && typeof offering.settings === "object"
+			? offering.settings
 			: {};
-	const offeringSurfaces = Array.isArray(resources.surfaces)
-		? resources.surfaces
+	const offeringSurfaces = Array.isArray(settings.surfaces)
+		? settings.surfaces
 		: [];
 	const hostSurfaces = Array.isArray(rule.surfaces) ? rule.surfaces : [];
 	const hitsSurface = hostSurfaces.some((surface) =>
@@ -121,5 +105,5 @@ function offeringMatchesHost(offering, rule) {
 	if (!hitsSurface) {
 		return false;
 	}
-	return !onlyExcludedPlatforms(resources.platforms, rule.excludePlatforms);
+	return !onlyExcludedPlatforms(settings.platforms, rule.excludePlatforms);
 }

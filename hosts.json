@@ -1,4 +1,15 @@
 {
-	"productNames": [],
-	"hosts": {}
+	"productCodes": [
+		"os20"
+	],
+	"hosts": {
+		"vscode": {
+			"offeringCodes": [
+				"workbench"
+			],
+			"licensedPlatforms": [
+				"desktop"
+			]
+		}
+	}
 }
